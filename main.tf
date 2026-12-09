@@ -92,5 +92,15 @@ resource "azurerm_network_connection_monitor" "network_connection_monitors" {
       test_configuration_names = test_group.value.test_configuration_names
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
